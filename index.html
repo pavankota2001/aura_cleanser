@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The One With The Aura Cleanse ✨</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap');
+
+        :root {
+            --friends-red: #E02229;
+            --friends-blue: #00A0E4;
+            --friends-yellow: #FFD600;
+            --central-perk-green: #497454;
+            --dark-bg: #1e1e1e;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--dark-bg);
+            color: #fff;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 600px;
+            width: 100%;
+            background: #2d2d2d;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            text-align: center;
+            border: 3px solid var(--friends-blue);
+            transition: all 0.3s ease;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .dots {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+        .dot1 { color: var(--friends-red); }
+        .dot2 { color: var(--friends-blue); }
+        .dot3 { color: var(--friends-yellow); }
+
+        .quiz-img {
+            width: 100%;
+            max-height: 250px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border: 2px solid #444;
+        }
+
+        .question {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .btn {
+            background: #3a3a3a;
+            color: white;
+            border: 2px solid #555;
+            padding: 15px;
+            font-size: 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: left;
+        }
+
+        .btn:hover {
+            background: var(--friends-blue);
+            border-color: #fff;
+            transform: translateY(-2px);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        #result-card h2 {
+            color: var(--friends-yellow);
+        }
+
+        .phoebe-quote {
+            font-style: italic;
+            color: #ccc;
+            margin: 20px 0;
+            padding: 10px;
+            border-left: 4px solid var(--friends-red);
+            background: #333;
+            text-align: left;
+        }
+
+        .restart-btn {
+            background: var(--central-perk-green);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 1rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+        .restart-btn:hover {
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="quiz-card">
+        <h1 id="title">The One Where You Bounce Back</h1>
+        <div class="dots"><span class="dot1">•</span> <span class="dot2">•</span> <span class="dot3">•</span></div>
+        
+        <img id="question-image" src="" alt="Quiz Image" class="quiz-img">
+        <div id="question-text" class="question">Loading question...</div>
+        
+        <div id="options" class="options-container">
+            <!-- Dynamic options go here -->
+        </div>
+    </div>
+
+    <div class="container hidden" id="result-card">
+        <h1>Your Vibe Check: 100% Phoebe Approved</h1>
+        <div class="dots"><span class="dot1">•</span> <span class="dot2">•</span> <span class="dot3">•</span></div>
+        
+        <img src="https://images.unsplash.com/photo-1518609878373-06d740f60d8b?auto=format&fit=crop&w=600&q=80" alt="Happy vibes" class="quiz-img">
+        
+        <h2>Hey! Just a quick reminder...</h2>
+        <p id="result-message"></p>
+        
+        <div class="phoebe-quote">
+            "Flame boy? Oh, pass the croissan's." / "They don’t know that we know they know we know." <br>
+            <strong>- Phoebe Buffay, Resident Voice of Reason</strong>
+        </div>
+
+        <p>If a guy from a single month of meeting ghosts you, he didn't just miss out—he voluntarily walked out of Central Perk before the concert even started. Your aura is way too bright for that. ☕✨</p>
+
+        <button class="restart-btn" onclick="restartQuiz()">Take it again!</button>
+    </div>
+
+    <script>
+        const quizData = [
+            {
+                question: "Someone breaks a promise or acts like a total flake. What is the appropriate response?",
+                image: "https://images.unsplash.com/photo-1543589077-47d81606c1bf?auto=format&fit=crop&w=600&q=80", // Guitar/Smelly cat vibe
+                options: [
+                    "Write a scathing song called 'Smelly Boy' and perform it publicly.",
+                    "Cleanse your aura with sage and realize they were just background noise.",
+                    "Say 'I wish I could, but I don't want to.' and move on.",
+                    "All of the above. Absolutely all of them."
+                ]
+            },
+            {
+                question: "If a guy ghosts after a month, mathematically speaking, what did you actually lose?",
+                image: "https://images.unsplash.com/photo-1453733190148-c44698c26578?auto=format&fit=crop&w=600&q=80", // Time/Clock
+                options: [
+                    "Nothing. It's a review period, and his free trial just expired.",
+                    "A few text messages that could've been an email.",
+                    "My time? No, he saved me from a guy who can't communicate.",
+                    "Exactly zero sleep. My bed is cozy."
+                ]
+            },
+            {
+                question: "What is the ultimate definition of your 'Lobster'?",
+                image: "https://images.unsplash.com/photo-1559742811-824289528584?auto=format&fit=crop&w=600&q=80", // Ocean/Lobster vibe
+                options: [
+                    "Someone who walks side-by-side with you forever and never disappears.",
+                    "Someone who actually knows how to text back like an adult.",
+                    "Someone who appreciates a girl with elite Phoebe energy.",
+                    "All of the above, and they must love Central Perk."
+                ]
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+
+        const quizCard = document.getElementById('quiz-card');
+        const resultCard = document.getElementById('result-card');
+        const questionImage = document.getElementById('question-image');
+        const questionText = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options');
+        const resultMessage = document.getElementById('result-message');
+
+        function loadQuestion() {
+            const currentQuestion = quizData[currentQuestionIndex];
+            questionImage.src = currentQuestion.image;
+            questionText.innerText = currentQuestion.question;
+            optionsContainer.innerHTML = '';
+
+            currentQuestion.options.forEach(option => {
+                const button = document.createElement('button');
+                button.innerText = option;
+                button.classList.add('btn');
+                button.onclick = () => handleAnswer();
+                optionsContainer.appendChild(button);
+            });
+        }
+
+        function handleAnswer() {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < quizData.length) {
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            quizCard.classList.add('hidden');
+            resultCard.classList.remove('hidden');
+            resultMessage.innerHTML = "You scored <strong>100% Top-Tier Human Being</strong>.<br><br>The verdict is in: You are a total Phoebe in a world full of regular people. If someone ghosted you after a month, it just means the universe cleared out the clutter early. Your lobster is still out there, and they definitely won't have the communication skills of a damp paper towel.";
+        }
+
+        function restartQuiz() {
+            currentQuestionIndex = 0;
+            resultCard.classList.add('hidden');
+            quizCard.classList.remove('hidden');
+            loadQuestion();
+        }
+
+        // Initialize quiz
+        loadQuestion();
+    </script>
+</body>
+</html>
